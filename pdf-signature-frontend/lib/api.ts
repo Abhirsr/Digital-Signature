@@ -35,11 +35,11 @@ export const pdfApi = {
     /**
      * Sync Google User with Backend
      */
-    async authUser(email: string, fullName: string): Promise<User> {
+    async authUser(data:RegisterUserRequest): Promise<User> {
         const response = await fetch(`${API_BASE_URL}/users/auth`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email, fullName })
+            body: JSON.stringify({data})
         });
         return response.json();
     },
