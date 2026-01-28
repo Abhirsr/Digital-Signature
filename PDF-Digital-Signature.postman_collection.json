@@ -1,0 +1,52 @@
+{
+  "info": {
+    "name": "PDF Digital Signature API",
+    "description": "Postman collection for testing PDF digital signing service",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/pdf/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "pdf", "health"]
+        },
+        "description": "Check if the service is running"
+      },
+      "response": []
+    },
+    {
+      "name": "Sign PDF",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": [],
+              "description": "Select a PDF file to sign"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/pdf/sign",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "pdf", "sign"]
+        },
+        "description": "Upload a PDF file and get it digitally signed"
+      },
+      "response": []
+    }
+  ]
+}
