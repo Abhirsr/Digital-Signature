@@ -25,12 +25,19 @@ export const authOptions = {
                         image: session.user?.image
                     })
                 });
+
+                if (!res.ok) {
+                    throw new Error(`Backend responded with ${res.status}`);
+                }
+
                 const dbUser = await res.json();
                 session.user.id = dbUser.id;
                 session.user.organization = dbUser.organization;
                 session.user.designation = dbUser.designation;
-            } catch (e) {
+                session.user.error = undefined; // Clear error if successful
+            } catch (e: any) {
                 console.error("Backend sync failed", e);
+                session.user.error = "Backend connection failed. Feature availability may be limited.";
             }
             return session;
         }

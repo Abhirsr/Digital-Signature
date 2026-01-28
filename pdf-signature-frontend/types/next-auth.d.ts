@@ -7,6 +7,7 @@ declare module "next-auth" {
             id?: number;
             organization?: string;
             designation?: string;
+            error?: string;
         } & DefaultSession["user"]
     }
 }
