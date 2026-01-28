@@ -5,6 +5,11 @@ export interface SignPdfResponse {
     filename: string;
 }
 
+export interface RegisterUserRequest{
+    email:string;
+    fullName:string;
+}
+
 export interface HealthResponse {
     status: string;
     service: string;
